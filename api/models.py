@@ -43,6 +43,17 @@ class insurance_details(models.Model):
     def __str__(self):
         return self.name
     
+from django.db import models
+
+class insurance_data(models.Model):
+    name = models.CharField(max_length=100)
+    address = models.CharField(max_length=200)
+    
+    extra_data = models.JSONField(null=True, blank=True)
+
+    def __str__(self):
+        return self.name
+    
     
 
     

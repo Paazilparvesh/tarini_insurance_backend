@@ -7,6 +7,8 @@ urlpatterns = [
     path("user_register/",views.register_broker,name="user Register"),
     path("insurance_register/",views.insurance_register,name="insurance register"),
     path('insurance/list/',views.insurance_list,  name="insurance_list"),
-    path("update-claim/<int:id>/", views.update_claim_status),
-    # path('user_list/',views.insurance_list,)
+    path("update-claim/<int:id>/", views.update_claim_status, name='status'),
+    path('user_list/',views.insurance_list,name='userlist'),
+    path('insurance_data/',views.insurancedata,name='insurancedata'),
+    path('get_insurance/',views.get_insurance_data,name='get_insurance_data')
 ]

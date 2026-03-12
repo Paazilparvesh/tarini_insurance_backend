@@ -2,7 +2,7 @@ from rest_framework.response import Response
 from rest_framework.views import APIView
 from rest_framework.decorators import api_view
 from rest_framework.response import Response
-from .models import broker_user,insurance_user
+from .models import broker_user,insurance_user,insurance_data
 
 @api_view(['POST'])
 def user_login(request):
@@ -126,7 +126,27 @@ def update_claim_status(request, id):
 
     except insurance_details.DoesNotExist:
         return Response({"error": "Insurance not found"}, status=404)
-# @api_view(['GET'])
-# def insurance_list(request):
-#       companies.insurance_details.objects.values('id','name')
-#       return response(companies)
+@api_view(['GET'])
+def insurance_list(request):
+      companies.insurance_details.objects.values('id','name')
+      return response(companies)
+
+@api_view(['POST'])
+def insurancedata(request):
+    name = request.data.get("name")
+    address = request.data.get("address")
+    extra_data = request.data.get("extra_data") 
+
+    insurer = insurance_data.objects.create(
+        name=name,
+        address=address,
+        extra_data=extra_data
+    )
+
+    return Response({"message":"Data stored successfully"})
+
+
+@api_view(['GET'])
+def get_insurance_data(request):
+    data = insurance_data.objects.all().values()
+    return Response(data)
