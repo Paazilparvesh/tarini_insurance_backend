@@ -2,15 +2,23 @@ import express from "express";
 import "dotenv/config";
 import { connectDB } from "./config/db.js";
 import router from "./routes/api.js";
+
 const app = express();
-const Port = process.env.PORT;
+const port = Number(process.env.PORT) || 4000;
 
-app.use(express.json())
-app.use("/api",router)
+app.use(express.json());
+app.use("/api", router);
 
+const startServer = async () => {
+  try {
+    await connectDB();
+    app.listen(port, () => {
+      console.log(`Server Started ${port}`);
+    });
+  } catch (error) {
+    console.error("Server startup failed", error);
+    process.exit(1);
+  }
+};
 
-
-app.listen(Port,async() => {
-  console.log(`Server Started ${Port}`);
-  await connectDB()
-});
+startServer();

@@ -13,7 +13,8 @@ router.use("/",(req,res)=>{
         routes:[
             "/registerBroker",
             "/loginBroker",
-            "/createCompany"
+            "/createCompany",
+            "/companies"
         ]
     })
 })
