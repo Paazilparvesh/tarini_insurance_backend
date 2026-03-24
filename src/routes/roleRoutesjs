@@ -1,0 +1,8 @@
+import express from "express"
+import { getRole, roleDetails } from "../controllers/roleController.js"
+import { verifyToken } from "../middleware/authMiddleware.js"
+
+export const roleRouter = express.Router()
+
+roleRouter.post("/addRole",roleDetails)
+roleRouter.get("/getRoles",verifyToken,getRole)
