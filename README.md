@@ -21,10 +21,13 @@ A backend application built using **Node.js, Express, and Prisma**, supporting a
 - multer – File upload handling  
 - nodemon – Development auto-restart  
 
-## Installation Command
+## Installation Comman
 
 - Prisma Installation - npm install prisma 
 - Prisma Clinet - npm install @prisma/client
 - Nodemon - npm install nodemon
 - bcryptjs and jwt token - npm install bcryptjs jsonwebtoken
 - npm install for nodemodules
+
+## To Run Server
+npm run dev
